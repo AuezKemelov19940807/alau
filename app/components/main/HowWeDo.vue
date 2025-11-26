@@ -85,6 +85,9 @@ onMounted(() => {
     })
 })
 
+
+const activeId = ref<number | null>(null)
+
 </script>
 
 <template>
@@ -111,25 +114,28 @@ onMounted(() => {
                         1470: { slidesPerView: 3, spaceBetween: 80 },
                     }">
                         <swiper-slide v-for="(item, idx) in items" :key="idx" class="h-auto">
-                            <div
-                                class="group rounded-lg relative border-light-violet border h-full overflow-hidden px-4 py-4 md:py-6 md:px-7 flex flex-col gap-y-2 md:gap-y-4 ">
+                            <div class="group rounded-lg relative border-light-violet border h-full min-h-[200px] overflow-hidden px-4 py-4 md:py-6 md:px-7 flex flex-col gap-y-2 md:gap-y-4 "
+                                @click="activeId = activeId === idx ? null : idx">
 
                                 <div
                                     class="absolute  -z-10 bg-linear-to-br from-light-violet/80 to-dark-violet/80 left-0 top-0 w-full h-full opacity-0 group-hover:opacity-100 transition-all duration-300">
                                 </div>
 
-                                <div
-                                    class=" absolute top-0 left-0  -z-20 opacity-0  transition-all duration-300  group-hover:opacity-100 w-full h-full">
+                                <div class=" absolute top-0 left-0  -z-20 opacity-0  transition-all duration-300  group-hover:opacity-100 w-full h-full"
+                                    :class="{ 'opacity-100': activeId === idx }">
                                     <img class="w-full h-full object-cover" :src="item.image" alt="">
                                 </div>
-                                <span class="text-light-violet text-lg font-bold group-hover:text-white relative z-50 ">
+                                <span class="text-light-violet text-lg font-bold group-hover:text-white relative z-50 "
+                                    :class="{ 'text-white': activeId === idx }">
                                     {{ String(idx
                                         + 1).padStart(2, '0')
                                     }}</span>
-                                <h5 class="text-xl md:text-2xl font-bold text-[#370A5D] group-hover:text-white"> {{
-                                    item.title }}
+                                <h5 class="text-xl md:text-2xl font-bold text-[#370A5D] group-hover:text-white"
+                                    :class="{ 'text-white': activeId === idx }"> {{
+                                        item.title }}
                                 </h5>
-                                <p class="text-black text-sm md:text-base group-hover:text-white"> {{ item.desc }} </p>
+                                <p class="text-black text-sm md:text-base group-hover:text-white"
+                                    :class="{ 'text-white': activeId === idx }"> {{ item.desc }} </p>
                             </div>
                         </swiper-slide>
                     </swiper-container>

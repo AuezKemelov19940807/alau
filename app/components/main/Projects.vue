@@ -65,24 +65,29 @@ const items = [
     }
 ]
 
+
+const activeId = ref<number | null>(null)
+
 </script>
 
 <template>
     <div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3">
             <div v-for="item in items" :key="item.id">
-                <div class="relative h-full pb-[42%] cursor-pointer group  ">
+                <div class="relative h-full min-h-[200px] pb-[42%] cursor-pointer group  "
+                    @click="activeId = activeId === item.id ? null : item.id">
                     <div class="absolute top-0 left-0 w-full h-full ">
                         <img class="w-full h-full left-0 top-0 object-cover " :src="item.image" alt="" />
                     </div>
                     <div class="absolute w-full h-full transition-all duration-300 opacity-0 group-hover:opacity-100"
-                        style="background: linear-gradient(105.93deg, rgba(136, 147, 243, 0.8) 14.31%, rgba(48, 23, 69, 0.8) 88.63%);">
+                        style="background: linear-gradient(105.93deg, rgba(136, 147, 243, 0.8) 14.31%, rgba(48, 23, 69, 0.8) 88.63%);"
+                        :class="{ 'opacity-100': activeId === item.id }">
                         <div
                             class="absolute left-1/2 top-1/2 flex flex-col items-center justify-center  -translate-x-1/2  -translate-y-1/2 ">
-                            <span class="text-center text-2xl font-bold text-white mb-5">
+                            <span class="text-center md:text-2xl font-bold text-white mb-2 md:mb-5">
                                 {{ item.title }}
                             </span>
-                            <span class="text-center text-lg text-white">
+                            <span class="text-center text-sm md:text-lg text-white">
                                 {{ item.desc }}
                             </span>
                         </div>
