@@ -1,0 +1,14 @@
+{
+    "welcome": "Welcome",
+      "menu": {
+"home": "Home",
+"about": "About",
+"services": "Svc",
+"portfolio": "Work",
+"blog": "Blog",
+"vacancies": "Jobs",
+"recommendations": "Refs",
+"contacts": "Contact"
+  },
+  "request": "Request"
+}

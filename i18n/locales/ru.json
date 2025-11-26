@@ -1,0 +1,14 @@
+{
+      "welcome": "Привет",
+       "menu": {
+   "home": "Главная",
+   "about": "О нас",
+   "services": "Услуги",
+   "portfolio": "Работы",
+   "blog": "Блог",
+   "vacancies": "Вакансии",
+   "recommendations": "Рекомендации",
+   "contacts": "Контакты"
+     },
+     "request": "ОСТАВИТЬ ЗАЯВКУ"
+}

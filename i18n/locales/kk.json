@@ -1,0 +1,14 @@
+{
+      "welcome": "Салем",
+        "menu": {
+   "home": "Басты",
+"about": "Біз",
+"services": "Қызмет",
+"portfolio": "Жоба",
+"blog": "Блог",
+"vacancies": "Жұмыс",
+"recommendations": "Ұсыным",
+"contacts": "Байланыс"
+  },
+  "request": "Өтініш беру"
+}

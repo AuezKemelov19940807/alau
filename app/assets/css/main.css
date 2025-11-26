@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-black: #363640;
+  --color-light-violet: #8893F3;
+}
+
+.raleway {
+  font-family: "Raleway", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+
+.container {
+    @apply max-w-[1460px] px-4 lg:px-5 mx-auto;
+}
+
+body,
+html,
+#__nuxt
+{
+    font-family: "Raleway", sans-serif ;
+    @apply h-full;
+}
+
+.btn-gradient {
+    background: linear-gradient(105.93deg, #8893F3 14.31%, #301745 88.63%);
+}
+
+
+.swiper-horizontal > .swiper-pagination-progressbar,
+.swiper-pagination-progressbar.swiper-pagination-horizontal,
+.swiper-vertical > .swiper-pagination-progressbar.swiper-pagination-progressbar-opposite,
+.swiper-pagination-progressbar.swiper-pagination-vertical.swiper-pagination-progressbar-opposite {
+  width: 270px !important;
+  height: var(--swiper-pagination-progressbar-size, 1px) !important;
+  left: 50% !important;
+  transform: translate(-50%, 0);
+  top:100% !important;
+  margin-top: 50px;
+}
+
+.swiper-pagination-progressbar-fill {
+  background: red !important;
+  position: relative;
+}
+
+
+
